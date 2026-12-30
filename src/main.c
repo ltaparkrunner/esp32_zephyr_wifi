@@ -9,7 +9,7 @@ static const char http_response[] =
     "HTTP/1.1 200 OK\r\n"
     "Content-Type: text/html; charset=utf-8\r\n"
     "Connection: close\r\n\r\n"
-    "<h1>Привет из Zephyr RTOS на ESP32!</h1>";
+    "<h1>Hello from Zephyr RTOS on ESP32!</h1>";
 
 int main(void)
 {
@@ -22,17 +22,17 @@ int main(void)
 
     serv = zsock_socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (serv < 0) {
-        printk("Ошибка создания сокета\n");
+        printk("Failed to create socket\n");
         return -1;
     }
 
     if (zsock_bind(serv, (struct sockaddr *)&bind_addr, sizeof(bind_addr)) < 0) {
-        printk("Ошибка bind\n");
+        printk("Failed to bind socket\n");
         return -1;
     }
 
     zsock_listen(serv, 5);
-    printk("Сервер запущен на порту %d. Подключите Wi-Fi через 'wifi connect'\n", HTTP_PORT);
+    printk("Server started on port %d. Connect to Wi-Fi using 'wifi connect'\n", HTTP_PORT);
 
     while (1) {
         struct sockaddr_in client_addr;
@@ -44,7 +44,7 @@ int main(void)
             continue;
         }
 
-        /* Читаем HTTP-запрос от браузера и отправляем ответ */
+        /* Read the HTTP request from the browser and send the response */
         zsock_recv(client, rx_buf, sizeof(rx_buf) - 1, 0);
         zsock_send(client, http_response, sizeof(http_response) - 1, 0);
         zsock_close(client);
