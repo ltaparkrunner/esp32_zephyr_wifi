@@ -1,0 +1,20 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import:
+        name-allowlist:
+          - hal_espressif
+          - mbedtls
+          - mcuboot
+          - cmsis
+          - picolibc
+
+  self:
+    path: esp32-zephyr-wifi
+
